@@ -1,5 +1,6 @@
-# mon_projet
-A travers ce projet on sert à réaliser une Analyse Exploratoire de Données (EDA) sur un jeu de données réel
+# Bitcoin sous pression : évolution du prix et de la volatilité
+
+Analyse exploratoire du prix et de la volatilité du Bitcoin (BTC/USDT) sur cinq ans, à partir des données journalières de l'API publique de Binance.
 
 ## Organisation du dépôt
 
