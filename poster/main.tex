@@ -1,0 +1,262 @@
+\documentclass[20pt]{extarticle}
+\usepackage[paperwidth=1189mm,paperheight=841mm,margin=30mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{charter}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[export]{adjustbox}
+\usepackage{caption}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45cm}
+\sloppy
+
+% ------------------------------------------------------------
+% Couleurs
+% ------------------------------------------------------------
+\definecolor{bleufonce}{HTML}{173F5F}
+\definecolor{bleu}{HTML}{1769AA}
+\definecolor{vert}{HTML}{2A9D8F}
+\definecolor{rouge}{HTML}{D1495B}
+\definecolor{gris}{HTML}{9AA5B1}
+
+% ------------------------------------------------------------
+% Tailles de police (A0)
+% ------------------------------------------------------------
+\renewcommand{\normalsize}{\fontsize{26}{34}\selectfont}
+\renewcommand{\small}{\fontsize{22}{28}\selectfont}
+\setlist[itemize]{leftmargin=1.4cm,itemsep=0.15cm,topsep=0.1cm,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=0.3cm}
+
+% ------------------------------------------------------------
+% Titres de sections (comme sur le poster modèle)
+% ------------------------------------------------------------
+\newcommand{\Section}[1]{\par\vspace{0.9cm}{\fontsize{50}{58}\selectfont\bfseries\color{bleufonce}#1\par}\vspace{0.1cm}}
+\newcommand{\SubSection}[1]{\par\vspace{0.5cm}{\fontsize{38}{44}\selectfont\bfseries\color{bleufonce}#1\par}\vspace{-0.1cm}}
+\newcommand{\Step}[1]{\par\vspace{0.4cm}{\fontsize{33}{40}\selectfont\bfseries\color{bleufonce}#1\par}\vspace{-0.1cm}}
+
+% ------------------------------------------------------------
+% Résultats calculés par le script R (fichier optionnel)
+% Les valeurs par défaut s'affichent si le fichier est absent.
+% ------------------------------------------------------------
+\IfFileExists{resultats_poster.tex}{\input{resultats_poster.tex}}{}
+\providecommand{\PeriodeEtude}{2021--2026}
+\providecommand{\NombreObservations}{\textit{n.d.}}
+\providecommand{\PrixInitial}{\textit{n.d.}}
+\providecommand{\PrixFinal}{\textit{n.d.}}
+\providecommand{\VariationTotale}{\textit{n.d.}}
+\providecommand{\RendementMoyen}{\textit{n.d.}}
+\providecommand{\MedianeRendement}{\textit{n.d.}}
+\providecommand{\EcartTypeRendement}{\textit{n.d.}}
+\providecommand{\QunRendement}{\textit{n.d.}}
+\providecommand{\QtroisRendement}{\textit{n.d.}}
+\providecommand{\VolatiliteGlobale}{\textit{n.d.}}
+\providecommand{\RCarre}{\textit{n.d.}}
+
+% Lien du dépôt GitHub
+\newcommand{\depot}{https://github.com/yassinechaabani-maker/mon_projet}
+
+% ------------------------------------------------------------
+% Figure : affiche un cadre gris si l'image n'est pas encore importée
+% Usage : \Figure{nom_du_fichier_sans_extension}
+% ------------------------------------------------------------
+\newcommand{\Figure}[1]{%
+  \IfFileExists{figures/#1.png}%
+    {\includegraphics[width=\linewidth,height=10.5cm,keepaspectratio]{figures/#1.png}}%
+    {\fcolorbox{gris}{white}{\parbox[c][9cm][c]{0.95\linewidth}{\centering\small
+      Figure manquante : \texttt{figures/\detokenize{#1}.png}}}}}
+
+% Largeurs et séparateurs de colonnes
+\newlength{\colh}\setlength{\colh}{56cm}
+\newcommand{\colsep}{\hfill\raisebox{0pt}[0pt][0pt]{\textcolor{bleufonce}{\rule[-\colh]{1.5pt}{\colh}}}\hfill}
+\newcommand{\colw}{0.316\textwidth}
+
+\begin{document}
+\normalsize
+\begin{adjustbox}{max width=\textwidth,max totalheight=0.95\textheight,center}
+\begin{minipage}{\textwidth}
+
+% ============================================================
+% EN-TÊTE
+% ============================================================
+\begin{minipage}[t]{0.76\textwidth}\vspace{0pt}
+  {\fontsize{92}{100}\selectfont\bfseries Bitcoin sous pression : évolution du prix et de la volatilité pendant la période 2021-2026\par}
+  \vspace{0.5cm}
+  {\fontsize{52}{60}\selectfont\itshape Analyse exploratoire des données BTC/USDT -- Binance\par}
+  \vspace{0.9cm}
+  {\fontsize{46}{54}\selectfont\textbf{Yassine Chaabani}\quad 1ère année Ingénieur en Statistique\par}
+  \vspace{0.2cm}
+  {\fontsize{36}{44}\selectfont Analyse Exploratoire de Données \& Data Storytelling\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}\vspace{0pt}
+  \raggedleft
+  \IfFileExists{figures/essai_logo.png}{\includegraphics[height=7cm]{figures/essai_logo.png}\hspace{0.8cm}}{}
+  \IfFileExists{figures/ucar_logo.png}{\includegraphics[height=7cm]{figures/ucar_logo.png}}{}
+\end{minipage}
+
+\vspace{0.3cm}
+\textcolor{bleufonce}{\rule{\textwidth}{2.5pt}}
+\vspace{0.4cm}
+
+% ============================================================
+% COLONNE 1
+% ============================================================
+\begin{minipage}[t]{\colw}\vspace{0pt}
+\Section{Résumé}
+Cette étude décrit l'évolution du prix du Bitcoin (BTC/USDT) et celle de sa volatilité sur la période \PeriodeEtude, à partir de \NombreObservations{} bougies journalières de l'API publique de Binance. Le rendement logarithmique journalier et la volatilité annualisée glissante sur 30 jours sont calculés, puis la relation entre le volume échangé et l'amplitude des variations est explorée par une régression simple ($R^2=\RCarre$). L'objectif est de repérer les phases de hausse et de baisse et les périodes de forte turbulence.
+
+\Section{Introduction}
+\SubSection{Contexte}
+Le Bitcoin est un actif numérique dont le prix peut connaître des variations importantes. Mesurer ces variations est un enjeu pour les investisseurs comme pour les régulateurs : une hausse du prix ne signifie pas une baisse du risque.
+
+\SubSection{Problématique}
+Comment le prix et la volatilité du Bitcoin ont-ils évolué pendant la période étudiée ?
+
+Existe-t-il des périodes où les fluctuations sont particulièrement importantes, et le volume échangé accompagne-t-il ces mouvements ?
+
+\SubSection{Approche choisie}
+Le travail s'articule en deux volets : (1) une \textbf{analyse descriptive} du prix et des rendements journaliers ; (2) une \textbf{mesure du risque} par la volatilité glissante, complétée par un modèle exploratoire liant volume et amplitude des rendements.
+
+\Section{Données}
+\begin{itemize}
+  \item \textbf{Source unique :} API publique Binance Spot [1], paire BTC/USDT, bougies journalières (\texttt{1d}), endpoint \texttt{/api/v3/klines}.
+  \item \textbf{Observations :} \NombreObservations{} jours après nettoyage, sur la période \PeriodeEtude.
+  \item \textbf{Variables :} date, ouverture, plus haut, plus bas, clôture, volume BTC et volume USDT.
+  \item \textbf{Contrôles :} doublons, valeurs manquantes et cohérence OHLC.
+\end{itemize}
+Les données sont collectées directement par le script R [2], ce qui rend l'analyse reproductible.
+
+\vspace{0.3cm}
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Indicateur} & \textbf{Résultat}\\
+\midrule
+Nombre d'observations & \NombreObservations\\
+Prix initial (USDT) & \PrixInitial\\
+Prix final (USDT) & \PrixFinal\\
+Variation totale (\%) & \VariationTotale\\
+Rendement moyen (\%) & \RendementMoyen\\
+Médiane des rendements (\%) & \MedianeRendement\\
+Écart-type des rendements (\%) & \EcartTypeRendement\\
+Premier quartile (\%) & \QunRendement\\
+Troisième quartile (\%) & \QtroisRendement\\
+Volatilité annualisée (\%) & \VolatiliteGlobale\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Indicateurs descriptifs des rendements journaliers}
+\end{minipage}
+\colsep
+% ============================================================
+% COLONNE 2
+% ============================================================
+\begin{minipage}[t]{\colw}\vspace{0pt}
+\Section{Méthodologie}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={fill=bleufonce,text=white,rounded corners=6pt,minimum width=7.4cm,
+    minimum height=3.8cm,text width=7cm,align=center,font=\fontsize{20}{24}\selectfont\bfseries},
+  last/.style={box,fill=vert},
+  arr/.style={-{Stealth[length=4mm]},line width=2pt,color=bleufonce}]
+  \node[box] (a) {Données brutes\\[1pt]{\fontsize{15}{18}\selectfont\mdseries API Binance, bougies 1d}};
+  \node[box,right=1.2cm of a] (b) {Nettoyage\\[1pt]{\fontsize{15}{18}\selectfont\mdseries doublons, NA, cohérence OHLC}};
+  \node[box,right=1.2cm of b] (c) {Rendements\\[1pt]{\fontsize{15}{18}\selectfont\mdseries $r_t=100\ln(P_t/P_{t-1})$}};
+  \node[box,below=1.4cm of c] (d) {Volatilité\\[1pt]{\fontsize{15}{18}\selectfont\mdseries écart-type glissant 30 j}};
+  \node[box,left=1.2cm of d] (e) {Régression\\[1pt]{\fontsize{15}{18}\selectfont\mdseries $|r_t|$ selon $\log(1+V_t)$}};
+  \node[last,left=1.2cm of e] (f) {Conclusions\\[1pt]{\fontsize{15}{18}\selectfont\mdseries tendances, risques, limites}};
+  \draw[arr] (a)--(b);
+  \draw[arr] (b)--(c);
+  \draw[arr] (c)--(d);
+  \draw[arr] (d)--(e);
+  \draw[arr] (e)--(f);
+\end{tikzpicture}}
+\captionof{figure}{Pipeline complet, des données brutes aux messages clés}
+\raggedright
+
+\Step{1- Préparation et contrôle qualité}
+Les bougies journalières sont téléchargées, triées par date et contrôlées : doublons, valeurs manquantes et cohérence entre ouverture, plus haut, plus bas et clôture.
+
+\Step{2- Rendements et volatilité}
+Le rendement logarithmique journalier est exprimé en pourcentage :
+\[
+r_t = 100\ln\!\left(\frac{P_t}{P_{t-1}}\right).
+\]
+La volatilité annualisée glissante sur 30 jours suppose 365 jours de cotation par an :
+\[
+\sigma_{30,t}=\operatorname{ET}(r_{t-29},\ldots,r_t)\sqrt{365}.
+\]
+
+\Step{3- Modèle exploratoire volume--volatilité}
+L'amplitude des variations est reliée au volume échangé :
+\[
+|r_t|=\beta_0+\beta_1\log(1+V_t)+\varepsilon_t .
+\]
+Le coefficient de détermination obtenu est $R^2=\RCarre$. Cette régression est descriptive : elle ne démontre pas que le volume provoque la volatilité.
+
+\Section{Résultats}
+\centering
+\Figure{prix_bitcoin}
+\captionof{figure}{Prix de clôture journalier du BTC/USDT}
+\raggedright
+La courbe du prix permet de repérer les tendances de fond, les phases de hausse et de baisse et les changements de régime.
+\end{minipage}
+\colsep
+% ============================================================
+% COLONNE 3
+% ============================================================
+\begin{minipage}[t]{\colw}\vspace{0pt}
+\centering
+\Figure{rendements_bitcoin}
+\captionof{figure}{Distribution des rendements logarithmiques journaliers}
+\raggedright
+Les rendements se concentrent autour de zéro. Des queues épaisses signalent des mouvements extrêmes plus fréquents que sous une loi normale.
+
+\centering
+\Figure{volatilite_bitcoin}
+\captionof{figure}{Écart-type glissant sur 30 jours, annualisé}
+\raggedright
+Les pics identifient les périodes de turbulence, les creux les périodes calmes. La volatilité mesure la dispersion des rendements, pas la direction du prix.
+
+\centering
+\Figure{volume_volatilite}
+\captionof{figure}{Relation entre le logarithme du volume quotidien et la valeur absolue du rendement}
+\raggedright
+
+\Section{Conclusion et perspectives}
+Sur la période \PeriodeEtude, le prix du Bitcoin passe de \PrixInitial{} à \PrixFinal{} USDT, soit seulement \VariationTotale\,\%, alors que la volatilité annualisée atteint \VolatiliteGlobale\,\%. Le prix a donc beaucoup fluctué pour un gain net limité : l'évolution du prix ne dit rien du risque.
+
+La volatilité n'est pas constante : elle est plus élevée vers \textbf{PÉRIODE DU PIC} et plus faible vers \textbf{PÉRIODE CALME} (figure 4). Le volume explique $R^2=\RCarre$ de l'amplitude des rendements : il accompagne les mouvements sans les expliquer à lui seul.
+
+\textbf{Limites :} une seule plateforme et une seule paire ; la volatilité passée ne prédit pas le futur ; la régression est descriptive et n'établit pas de causalité.
+
+\Section{Références}
+\small
+[1] Binance, \textit{Spot API documentation}, endpoint \texttt{/api/v3/klines}.\\[0pt]
+[2] R Core Team, \textit{R: A Language and Environment for Statistical Computing}.
+
+\normalsize
+\vspace{0.2cm}
+\begin{minipage}[c]{0.25\linewidth}
+\qrcode[height=4.5cm]{\depot}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.70\linewidth}
+\small\textbf{Code et données :} script R, README et fichiers disponibles sur GitHub.\\
+\textbf{Utilisation de l'IA :} partielle, aide à la structuration, à la programmation et au débogage ; résultats vérifiés et interprétés par l'étudiant.
+\end{minipage}
+\end{minipage}
+
+\end{minipage}
+\end{adjustbox}
+
+\end{document}
